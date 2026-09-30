@@ -92,10 +92,15 @@ with a warning.
   release Monguana installs, each `insert_one` on SQLite and DuckDB reads the
   whole collection
   ([tinymongo#183](https://github.com/schapman1974/tinymongo/issues/183); fixed
-  on tinymongo's master, not yet released), and the JSON engine is steeper still
-  ([tinymongo#176](https://github.com/schapman1974/tinymongo/issues/176), open).
-  This affects **Insert** and **Clone** on large collections. Restore and Copy
-  write in batches and are not affected.
+  on tinymongo's master, not yet released). The **JSON engine** rewrites its
+  whole file on every write, so each insert costs more as the store grows
+  ([tinymongo#176](https://github.com/schapman1974/tinymongo/issues/176): closed
+  on 2026-09-30 after several partial fixes on master, none released yet; the
+  whole-file write remains). Measured on master, one small insert took about
+  20 ms beside 1,000 documents and 430 ms beside 20,000; SQLite stays under
+  1 ms. This affects **Insert** and **Clone** on large collections; Restore and
+  Copy write in batches and are not affected. **For large stores, prefer
+  SQLite.**
 - **Counts are exact, never estimated**, which is slow on JSON and Parquet
   stores with big collections.
 - **Sorted queries on SQLite load whole documents.**
