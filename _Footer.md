@@ -1,0 +1,1 @@
+Monguana is MIT-licensed · [Repository](https://github.com/El-Iguana/monguana_wapyt) · [Install guide](https://github.com/El-Iguana/monguana_wapyt/blob/main/INSTALL.md) · [Issues](https://github.com/El-Iguana/monguana_wapyt/issues)
