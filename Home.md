@@ -3,6 +3,8 @@ alternative to Compass that runs in your browser and stays under your control.
 It also opens **tinymongo** stores (MongoDB-style databases in SQLite, JSON,
 DuckDB or Parquet files) and any backend a plugin adds.
 
+![Monguana: a MongoDB server and a tinymongo store in the sidebar, and a filtered, sorted collection in a tab](https://raw.githubusercontent.com/El-Iguana/monguana_wapyt/main/docs/images/monguana.png)
+
 Version 2 is a rewrite of the original Monguana onto
 [pytincture](https://github.com/pytincture/pytincture) and the
 [wapyt](https://github.com/WAwesome-AI/wa_pytincture_widgetset) widgetset: the
