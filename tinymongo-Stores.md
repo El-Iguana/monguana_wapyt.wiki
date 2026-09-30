@@ -55,17 +55,58 @@ Monguana hides or adapts what tinymongo does not have:
 | Statistics | Document count only; sizes show as — |
 | Field sampling | The first documents, not a random sample |
 | Explain, Rename, capped collections | Not offered |
+| Collection types | Names only: no views or timeseries |
 | Indexes | Ascending only; no TTL, hidden or collation; edits rebuild |
-| Aggregation | `$match $sort $skip $limit $count $project $set $unset $group` |
-| Update pipelines (`[{$set: …}]`) | Refused; use update operators |
-| Server time limits | None |
+| Server time limits | None (tinymongo's `aggregate` refuses `maxTimeMS`) |
+| Dump, restore, copy | Work, without the raw-BSON fast path; Merge replaces one document at a time |
 
 Dump, restore and copy work in both directions with MongoDB; see
 [Export, Dump, Restore and Copy](Export-Dump-Restore-and-Copy#between-mongodb-and-tinymongo).
 
+### Refused, with tinymongo's own message
+
+- **Aggregation stages** other than `$match`, `$sort`, `$skip`, `$limit`,
+  `$count`, `$project`, `$set`/`$addFields`, `$unset` and `$group`: no
+  `$lookup`, `$unwind` or `$replaceRoot`. `$group` has `$sum`, `$avg`, `$min`,
+  `$max`, `$first`, `$last`, `$push` and `$addToSet`; the only expressions are
+  `$ifNull`, `$literal` and `$size`.
+- **Descending index keys** (`{field: -1}`) and **collations**.
+- **Update pipelines** (`[{$set: …}]`): use update operators instead.
+
+tinymongo's own documentation adds (not checked in Monguana): unique indexes
+do not support ObjectId, date or object values, and text indexes are skipped
+with a warning.
+
+## Data fidelity
+
+- **A small `NumberLong` comes back as a 32-bit integer.** tinymongo returns
+  Int64 values as plain Python ints, so a round trip through a store — copy,
+  dump or restore — stores a small one as Int32 in MongoDB. Large 64-bit
+  values, dates, decimals, UUIDs and ObjectIds keep their types.
+- **`$regex` uses Python's `re`**, not MongoDB's PCRE; an unusual pattern may
+  match differently.
+
+## Performance
+
+- **Single inserts slow down as a collection grows.** In tinymongo 1.3.1, the
+  release Monguana installs, each `insert_one` on SQLite and DuckDB reads the
+  whole collection
+  ([tinymongo#183](https://github.com/schapman1974/tinymongo/issues/183); fixed
+  on tinymongo's master, not yet released), and the JSON engine is steeper still
+  ([tinymongo#176](https://github.com/schapman1974/tinymongo/issues/176), open).
+  This affects **Insert** and **Clone** on large collections. Restore and Copy
+  write in batches and are not affected.
+- **Counts are exact, never estimated**, which is slow on JSON and Parquet
+  stores with big collections.
+- **Sorted queries on SQLite load whole documents.**
+
 ## Good to know
 
+- **No server:** tinymongo has no wire protocol yet, so Compass or `mongosh`
+  cannot open a store; Monguana opens it in-process.
 - Several processes may use a store at once; tinymongo locks writes. Parquet
   is best with one writer.
+- On the JSON engine, merely opening a database creates its file.
 - Creating a collection in Monguana inserts and removes one placeholder
   document, since tinymongo creates collections on first insert.
+- The Windows installer has the SQLite and JSON engines only.
