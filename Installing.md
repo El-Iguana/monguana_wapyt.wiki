@@ -31,7 +31,7 @@ Open **<http://127.0.0.1:8766/monguana>** and sign in as `admin`.
   [Connections](Connections#mongodb-from-inside-a-container).
 
 Your accounts, connections and layouts live in the `monguana-data` volume and
-survive updates (`git pull && docker compose up -d --build`).
+survive updates: see [Updating](#updating).
 
 ### Optional packages
 
@@ -60,6 +60,7 @@ change it.
 - MongoDB is not included. One on the same computer is simply `127.0.0.1`,
   port `27017`.
 - tinymongo has SQLite and JSON only here, and plugins are not supported.
+- To update, run the new installer over the old one: see [Updating](#updating).
 
 Details: [INSTALL.md §11](https://github.com/El-Iguana/monguana_wapyt/blob/main/INSTALL.md#11-windows-without-docker-native-installer).
 
@@ -76,6 +77,31 @@ uv run python service.py                                # http://127.0.0.1:8766/
 
 tinymongo is off in a source run until `MONGUANA_TINYMONGO_ROOT` names a folder.
 More in [Development](Development).
+
+## Updating
+
+From **2.2.0**, Monguana tells you when a newer release is out: an
+**Update x.y.z** badge in the toolbar, and a link in **About**. The server
+checks GitHub every 6 hours; `MONGUANA_UPDATE_CHECK=off` turns that off. On
+earlier versions, watch the
+[releases](https://github.com/El-Iguana/monguana_wapyt/releases) on GitHub
+(**Watch → Custom → Releases**).
+
+Every update keeps your accounts, connections, layouts and the key for stored
+passwords. A [backup](Administration#backups) first lets you go back.
+
+| Installed as | To update |
+|---|---|
+| Container, cloned with Git | `git pull`, then `docker compose up -d --build`, with the same compose file and `--profile` you started with |
+| Container, from a ZIP | Unzip the new version into a new folder, copy your `.env` into it, and run `docker compose up -d --build` there. The container and volumes have fixed names, so it takes over the same data. |
+| Windows installer | Run the new `setup.exe`. **Don't uninstall first.** It installs into the same folder and stops a running Monguana before replacing files. |
+| From source | `git pull`, `uv sync`, rebuild the wapyt wheel if wapyt changed, restart |
+
+The database is updated on the first start and only ever gains columns or
+tables. Going back to an older version means restoring the backup.
+**About** shows which version you're running.
+
+Details: [INSTALL.md §12](https://github.com/El-Iguana/monguana_wapyt/blob/main/INSTALL.md#12-updating).
 
 ## Other machines
 

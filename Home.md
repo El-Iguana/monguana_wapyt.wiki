@@ -42,6 +42,8 @@ pytincture backend-for-frontend.
 - **Export** JSON/CSV; **dump and restore** in `mongodump` layout; **copy** a
   database or collection between any two connections, as jobs with progress.
 - **Accounts**: several users, each with their own connections.
+- **About** shows the version and links, and a toolbar badge says when a newer
+  release is out (see [Updating](Installing#updating)).
 
 Monguana is MIT-licensed. The repository's
 [README](https://github.com/El-Iguana/monguana_wapyt#readme) and

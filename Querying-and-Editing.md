@@ -41,8 +41,15 @@ Unquoted and dotted keys, single quotes and trailing commas all work. What the
 viewer shows pastes straight back with its types. Errors point at the line and
 column.
 
+**The outer braces are optional.** `status: "paid", total: {$gt: 100}` runs as
+`{status: "paid", total: {$gt: 100}}` in the filter, sort, projection and
+update boxes, and for a single pipeline stage. After it runs, the box shows
+the braced version. (Since 2.1.0.)
+
 Every box is a code editor with highlighting, bracket matching and
 completions for operators, BSON helpers and the collection's own field paths.
+Picking a field from the completions writes `field: `, ready for the value; in
+an empty filter, sort or projection box it writes `{field: }`.
 
 ## Paging, counting, explaining
 
@@ -59,7 +66,30 @@ completions for operators, BSON helpers and the collection's own field paths.
 joined with AND or OR, with a live preview of the filter. Each value is
 written as its type: a date as `ISODate`, an id as `ObjectId`, and a zip code
 stays a string. The type defaults to the one the field was sampled with.
-**Apply** writes the filter into the filter box.
+
+Two or more conditions are written as a list under the operator you picked,
+each in its own braces:
+
+```js
+{$and: [{status: "paid"}, {total: {$gte: 100}}]}
+{$or: [{status: "new"}, {status: "paid"}]}
+```
+
+A single condition stands alone. **Apply** replaces the filter in the filter
+box with the preview and runs it; Ctrl+Z in the filter undoes that.
+
+**The builder reads the filter back** (since 2.2.0). Opening it turns the
+current filter into rows, with operators, value types and AND/OR set to
+match, if the filter changed since the rows were last read or applied. Rows
+you were still working on for the same filter stay. **Read filter** does it
+whenever you like. So you can write a filter by hand, open the builder to
+adjust it, and Apply.
+
+The builder reads a plain AND (`{a: 1, b: {$gt: 2}}` or `{$and: [...]}`) or a
+single `$or` whose branches are one condition each. Filters it can't show as
+rows (`$nor`, `$expr`, `$elemMatch`, `$not`, an `$or` inside an AND, a numeric
+`$type`) leave the rows as they were, with a note saying why. Apply still
+replaces such a filter, so edit those in the filter box instead.
 
 ## Fields
 

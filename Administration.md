@@ -44,6 +44,7 @@ Set in `.env` for the container, or the environment:
 | `MONGUANA_MAX_RESTORE_BYTES` | 1 GiB | Largest dump ZIP accepted |
 | `MONGUANA_TINYMONGO_ROOT` | container `/tinymongo`; unset from source | Folder tinymongo connections may open |
 | `MONGUANA_EXTRA_PACKAGES` | — | Packages built into the image: tinymongo engines, plugins |
+| `MONGUANA_UPDATE_CHECK` | `on` | `off` stops the server asking GitHub whether a newer release is out (toolbar badge, About) |
 | `MONGUANA_DATA_DIR` | container `/data`, source `./data` | Database and keys. **Do not set it in `.env`** for the container: it would move the data out of the volume |
 
 ## Backups
@@ -85,9 +86,19 @@ balancer).
 
 ## Updating
 
-```sh
-git pull
-docker compose up -d --build
-```
+See [Installing → Updating](Installing#updating) for every kind of install. In
+short: `git pull && docker compose up -d --build` for the container, or the new
+`setup.exe` over the old one on Windows. Data survives either way.
 
-Data survives updates. On Windows, run the new installer over the old one.
+## About and release notices
+
+**About** (toolbar) shows the version, the license, and links to this wiki,
+the source, the releases and the issue tracker.
+
+From 2.2.0 the server asks GitHub's releases API whether a newer version is
+out: one request every 6 hours shared by all users (30 minutes after a
+failure), sending nothing but the request and a `Monguana/<version>`
+User-Agent. When there is one, everyone sees an **Update x.y.z** badge in the
+toolbar, and About links to it. Set `MONGUANA_UPDATE_CHECK=off` on a server
+that must not call out. About then says checks are off and links to the
+releases page.
