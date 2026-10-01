@@ -9,6 +9,7 @@
 - [Aggregation](Aggregation)
 - [Indexes](Indexes)
 - [Export, Dump, Restore and Copy](Export-Dump-Restore-and-Copy)
+- [Dashboard and Profiler](Dashboard-and-Profiler)
 - [Keyboard Shortcuts](Keyboard-Shortcuts)
 
 **Backends**

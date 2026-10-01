@@ -21,6 +21,7 @@ pytincture backend-for-frontend.
 | Build aggregation pipelines | [Aggregation](Aggregation) |
 | Manage indexes | [Indexes](Indexes) |
 | Export, dump, restore, or copy between connections | [Export, Dump, Restore and Copy](Export-Dump-Restore-and-Copy) |
+| Watch a server, find slow queries, kill one | [Dashboard and Profiler](Dashboard-and-Profiler) |
 | Use databases without a MongoDB server | [tinymongo Stores](tinymongo-Stores) |
 | Add another kind of backend | [Backend Plugins](Backend-Plugins) |
 | Run it for other people, back it up, reset a password | [Administration](Administration) |
@@ -41,6 +42,9 @@ pytincture backend-for-frontend.
 - **Indexes**: create, edit (with a plan shown first), hide, drop.
 - **Export** JSON/CSV; **dump and restore** in `mongodump` layout; **copy** a
   database or collection between any two connections, as jobs with progress.
+- **A dashboard** per server — status, throughput with sparklines, databases,
+  running operations you can kill — and a **query profiler** per database
+  that groups recorded queries by shape and flags collection scans.
 - **Accounts**: several users, each with their own connections.
 - **About** shows the version and links, and a toolbar badge says when a newer
   release is out (see [Updating](Installing#updating)).

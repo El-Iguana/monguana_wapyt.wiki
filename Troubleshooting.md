@@ -53,3 +53,15 @@ engine.
 Still stuck? More in
 [INSTALL.md §9](https://github.com/El-Iguana/monguana_wapyt/blob/main/INSTALL.md#9-troubleshooting),
 or open an [issue](https://github.com/El-Iguana/monguana_wapyt/issues).
+
+**The dashboard says "No server status", or lists no operations.** The
+connection's MongoDB account lacks `clusterMonitor` (server status) or
+`inprog` (other users' operations). See
+[Dashboard and Profiler](Dashboard-and-Profiler#what-the-account-needs).
+
+**The profiler says "not authorized".** Profiling needs `dbAdmin` on that
+database. The `local` database cannot be profiled at all.
+
+**The profiler is on but records nothing.** At **Slow only**, nothing was
+slower than the threshold — or a profile filter is set and matched nothing
+(the button reads **Filtered**). Try **All** briefly.
